@@ -1,0 +1,58 @@
+name: udma
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: udma-xirang-bsv
+  display_name: PULP Autonomous Peripheral uDMA
+  summary: Multi-channel peripheral I/O DMA engine with continuous ping-pong mode wrapped onto PULP RegBus.
+  category: dma
+  subcategories:
+  - udma
+  - pulp
+  - regbus
+  ip_family: udma
+  integration_profile:
+  - regbus-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  channels:
+    type: int
+    default: 4
+    range: [2, 8]
+features:
+  contMode:
+    type: bool
+    default: true
+    desc: Enable continuous auto-reload buffer transfer mode
+test:
+  unused:
+  - cmd_wr
+  - cmd_wr_val
+  extra:
+  - channels: 2
+    contMode: false
+  - channels: 8
+    contMode: true
+emit:
+- kind: bsv
+  package: Udma
+  module: mkUdma
+  config_type: UdmaCfg
+  interface: UdmaIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: regbus
+deps:
+  hwcore: ^0.1
+  obi: ^0.1
